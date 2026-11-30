@@ -1,0 +1,19 @@
+[package]
+name = "kd-truvari-core"
+version = "0.1.0-rc.1"
+edition = "2021"
+license = "MIT"
+description = "PointerSV native sequence-similarity, minimal-rotation, and variant-matching core for kd-truvari"
+publish = false
+
+[lib]
+name = "_rust_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["dep:pyo3", "pyo3/extension-module"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py311"], optional = true }
+rayon = "1.12"

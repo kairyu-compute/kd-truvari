@@ -1,40 +1,72 @@
 [build-system]
-requires = ["setuptools >= 69.0"]
+requires = ["setuptools>=77.0.3", "setuptools-rust>=1.10"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "truvari"
+name = "kd-truvari"
+version = "0.1.0rc1"
 authors = [
-    {name = "ACEnglish", email="acenglish@gmail.com"}
+    { name = "Adam English", email = "acenglish@gmail.com" },
+    { name = "Kairyu Compute contributors" },
 ]
-description = "Structural variant comparison tool for VCFs"
+description = "PointerSV (kd-truvari): MIT-licensed Rust-accelerated Truvari 5.5.0 derivative for Apple Silicon ARM64 and RAM-aware SV benchmarking and collapsing"
 readme = "README.md"
-license = { text = "MIT" }
-dynamic = ["version"]
-requires-python = ">=3.12"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 dependencies = [
-    "edlib>=1.3.9",
-    "intervaltree>=3.2.1",
-    "joblib>=1.6.0",
-    "numpy>=2.5.3",
-    "rich>=15.0.0",
-    "pandas>=3.0.5",
-    "psutil>=7.2.2",
+    "pysam>=0.22.0",
+    "numpy>=1.26.0",
+    "intervaltree>=3.1.0",
+]
+
+[project.optional-dependencies]
+analysis = [
+    "pandas>=2.2.0",
+    "pyarrow>=16.0.0",
+    "joblib>=1.4.0",
+]
+phab = [
+    "psutil>=5.9.0",
     "pyabpoa>=1.5.6",
-    "pyarrow>=25.0.1",
-    "pysam>=0.24.1",
-    "pytabix>=0.1",
     "pywfa>=0.5.1",
 ]
-
-[project.scripts]
-truvari = "truvari.__main__:main"
+full = [
+    "pandas>=2.2.0",
+    "pyarrow>=16.0.0",
+    "joblib>=1.4.0",
+    "psutil>=5.9.0",
+    "pyabpoa>=1.5.6",
+    "pywfa>=0.5.1",
+    "edlib>=1.3.9",
+    "rich>=13.0.0",
+]
+dev = [
+    "pytest>=8.0",
+]
 
 [project.urls]
-Homepage = "https://github.com/ACEnglish/truvari"
-Documentation = "https://truvari.readthedocs.io/en/latest/"
-Issues = "https://github.com/ACEnglish/truvari/issues"
-Changelog = "https://github.com/ACEnglish/truvari/wiki/Updates"
+Homepage = "https://github.com/kairyu-compute/kd-truvari"
+Upstream = "https://github.com/ACEnglish/truvari"
 
-[tool.setuptools]
-packages = ["truvari", "truvari.annotations"]
+[project.scripts]
+kd-truvari = "kd_truvari.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["kd_truvari*"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]

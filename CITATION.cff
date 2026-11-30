@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "kd-truvari (PointerSV): ARM64-accelerated and RAM-aware Truvari derivative"
+message: "If you use kd-truvari in published work, please cite upstream Truvari."
+type: software
+version: "0.1.0rc1"
+license: MIT
+repository-code: "https://github.com/kairyu-compute/kd-truvari"
+authors:
+  - family-names: English
+    given-names: Adam
+  - name: Kairyu Compute contributors
+preferred-citation:
+  type: article
+  title: "Truvari: refined structural variant comparison preserves allelic diversity"
+  authors:
+    - family-names: English
+      given-names: Adam C.
+    - family-names: Menon
+      given-names: Vipin K.
+    - family-names: Gibbs
+      given-names: Richard A.
+    - family-names: Metcalf
+      given-names: Ginger A.
+    - family-names: Sedlazeck
+      given-names: Fritz J.
+  journal: "Genome Biology"
+  volume: 23
+  issue: 1
+  start: 271
+  year: 2022
+  doi: "10.1186/s13059-022-02840-6"

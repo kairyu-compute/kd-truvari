@@ -1,60 +1,23 @@
-[![PyPI version](https://badge.fury.io/py/Truvari.svg)](https://badge.fury.io/py/Truvari)
-[![pylint](imgs/pylint.svg)](https://github.com/acenglish/truvari/actions/workflows/pylint.yml)
-[![FuncTests](https://github.com/acenglish/truvari/actions/workflows/func_tests.yml/badge.svg?branch=develop&event=push)](https://github.com/acenglish/truvari/actions/workflows/func_tests.yml)
-[![coverage](imgs/coverage.svg)](https://github.com/acenglish/truvari/actions/workflows/func_tests.yml)
-[![develop](https://img.shields.io/github/commits-since/acenglish/truvari/v5.2.0)](https://github.com/ACEnglish/truvari/compare/v5.2.0...develop)
-[![Downloads](https://static.pepy.tech/badge/truvari)](https://pepy.tech/project/truvari)
+# kd-truvari (PointerSV) 0.1.0rc1
 
-![Logo](https://raw.githubusercontent.com/ACEnglish/truvari/develop/imgs/BoxScale1_DarkBG.png)  
-Toolkit for benchmarking, merging, and annotating Structural Variants
+`kd-truvari` (codename `PointerSV`) is Kairyu-DNA's Apple Silicon ARM64 and RAM-aware derivative of upstream `ACEnglish/truvari v5.5.0` (commit `fa97db45fd8a892953f9196408b3966427bf4b1e`, MIT License).
 
-📚 [WIKI page](https://github.com/acenglish/truvari/wiki) has detailed user documentation.  
-🛠️ [Developer Docs](https://truvari.readthedocs.io/en/latest/) for the truvari API.  
-📈 See [Updates](https://github.com/acenglish/truvari/wiki/Updates) on new versions.  
-📝 Read our Papers ([#1](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02840-6), [#2](https://rdcu.be/dFQNN)) to learn more.
+## Key changes over upstream Truvari v5.5.0
 
-## 💻 Installation
-Truvari uses Python 3.6+ and can be installed with pip:
-```
-  python3 -m pip install Truvari 
-```
-For details and more installation options, see [Installation](https://github.com/acenglish/truvari/wiki/Installation) on the wiki.
+- **Side-by-side installation without shadowing**: Installs as `kd-truvari` (`bin/kd-truvari`, Python package `kd_truvari`, PyO3 `abi3-py311` extension `kd_truvari._rust_core`) alongside stock `truvari` with zero overlapping paths.
+- **Python 3.11 to 3.13 ARM64 compatibility**: Relaxes upstream's `requires-python >= 3.12` and `numpy >= 2.5.3` gates to `requires-python >= 3.11` and three wheel-backed core dependencies (`pysam`, `numpy`, `intervaltree`). Moves `phab`/`refine`/`vcf2df` heavy libraries (`pyabpoa`, `pywfa`, `pandas`, `pyarrow`, `joblib`, `psutil`) to optional extras with lazy CLI dispatch so `bench` and `collapse` install cleanly on Apple Silicon and Linux ARM64 without compiling C/C++ sdists.
+- **Exact Rust PyO3 `abi3-py311` core (`crates/kd-truvari-core`)**: Implements exact global Levenshtein edit distance (Myers single-word and Ukkonen-banded multi-word bit-vector algorithm), O(n) Duval/Zhou minimal rotation, rotation deduplication, threshold-pruned `collapse` matching, and optional `rayon`-parallel `bench` chunk scoring with zero `libhts` linkage and zero `-march=native` flags.
+- **Escape hatch**: Set `KD_TRUVARI_FORCE_PYTHON=1` to route all sequence-similarity and matching code through the pure-Python Myers bit-vector fallback while maintaining 0-diff scientific parity.
+- **Kairyu-DNA operational features**: Adds `--doctor` (`--json` supported), advisory `--memory-budget <SIZE>` (tuning `bcftools sort -m` and native worker concurrency), and automatic detection of `kd-bcftools`, `kd-sniffles2`, and `kd-samtools`.
 
-## ⏩ Quick Start
+## Quick start
 
-Each sub-command contains help documentation. Start with `truvari -h` to see available commands.
-
-The current most common Truvari use case is for structural variation benchmarking:
-```
-  truvari bench -b base.vcf.gz -c comp.vcf.gz -f reference.fa -o output_dir/
+```bash
+kd-truvari --doctor
+kd-truvari bench -b truth.vcf.gz -c calls.vcf.gz -o bench_out
+kd-truvari --memory-budget 2G collapse -i cohort.vcf.gz -o collapsed.vcf -c removed.vcf
 ```
 
-Find more matches by harmonizing phased variants using refine:
-```
-   truvari refine output_dir/
-```
+## License and attribution
 
-Use Truvari's comparison engine to consolidate redundant variants in a merged multi-sample VCF:
-```
-    bcftools merge -m none sampleA.vcf.gz sampleB.vcf.gz | bgzip > merge.vcf.gz
-    tabix merge.vcf.gz
-    truvari collapse -i merge.vcf.gz -o truvari_merge.vcf
-```
-
-## 🧬 Truvari Commands
-
- - [bench](https://github.com/acenglish/truvari/wiki/bench) - Performance metrics from comparison of two VCFs
- - [collapse](https://github.com/acenglish/truvari/wiki/collapse) - Collapse possibly redundant VCF entries
- - [refine](https://github.com/ACEnglish/truvari/wiki/refine) - Automated bench result refinement with phab
- - [anno](https://github.com/acenglish/truvari/wiki/anno) - Add SV annotations to a VCF
- - [phab](https://github.com/ACEnglish/truvari/wiki/phab) - Harmonize variant representations using MSA
- - [consistency](https://github.com/acenglish/truvari/wiki/consistency) - Consistency report between multiple VCFs
- - [vcf2df](https://github.com/acenglish/truvari/wiki/vcf2df) - Turn a VCF into a pandas DataFrame
- - [segment](https://github.com/acenglish/truvari/wiki/segment) - Normalization of SVs into disjointed genomic regions
- - [stratify](https://github.com/acenglish/truvari/wiki/stratify) - Count variants per-region in vcf
- - [divide](https://github.com/ACEnglish/truvari/wiki/divide) - Divide a VCF into independent shards
- - [ga4gh](https://github.com/ACEnglish/truvari/wiki/ga4gh) - Consolidate benchmarking result VCFs
-
-## 🔎 More Information
-
-All documentation about Truvari is on the [WIKI](https://github.com/acenglish/truvari/wiki). Additional information about using Truvari can be found in [Discussions](https://github.com/ACEnglish/truvari/discussions)
+Preserves the upstream MIT License (`LICENSE`) and Adam English's authorship verbatim. See `THIRD_PARTY_NOTICES.md` for full dependency licensing.

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+build/
+dist/
+dist-matrix/
+*.egg-info/
+target/
+.venv*/
+.pytest_cache/
+.coverage

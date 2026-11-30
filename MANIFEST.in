@@ -1,0 +1,7 @@
+include LICENSE
+include THIRD_PARTY_NOTICES.md
+include README.md
+include CITATION.cff
+include Cargo.toml
+include Cargo.lock
+recursive-include crates/kd-truvari-core Cargo.toml *.rs
